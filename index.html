@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Appointment Booking System</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #74ebd5, #9face6);
+        }
+
+        .container {
+            width: 350px;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            margin-top: 40px;
+        }
+
+        h1, h2 {
+            text-align: center;
+        }
+
+        input, button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+        }
+
+        button {
+            background: #4a00e0;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        .card {
+            background: #f1f1f1;
+            padding: 10px;
+            margin-top: 10px;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Clinic Appointment</h1>
+
+    <input type="text" id="name" placeholder="Full Name">
+    <input type="text" id="contact" placeholder="Contact Number">
+    <input type="date" id="date">
+    <input type="time" id="time">
+    <input type="text" id="concern" placeholder="Concern">
+
+    <button onclick="addAppointment()">Book Appointment</button>
+
+    <h2>Appointment List</h2>
+    <div id="list"></div>
+</div>
+
+<script>
+    let appointments = [];
+
+    function addAppointment() {
+        let name = document.getElementById("name").value;
+        let contact = document.getElementById("contact").value;
+        let date = document.getElementById("date").value;
+        let time = document.getElementById("time").value;
+        let concern = document.getElementById("concern").value;
+
+        if (name === "" || contact === "" || date === "" || time === "") {
+            alert("Please fill out all fields!");
+            return;
+        }
+
+        let appointment = {
+            name: name,
+            date: date,
+            time: time,
+            concern: concern
+        };
+
+        appointments.push(appointment);
+        displayAppointments();
+
+        // clear fields
+        document.getElementById("name").value = "";
+        document.getElementById("contact").value = "";
+        document.getElementById("date").value = "";
+        document.getElementById("time").value = "";
+        document.getElementById("concern").value = "";
+    }
+
+    function displayAppointments() {
+        let list = document.getElementById("list");
+        list.innerHTML = "";
+
+        appointments.forEach(app => {
+            list.innerHTML += `
+                <div class="card">
+                    <b>${app.name}</b><br>
+                    ${app.date} | ${app.time}<br>
+                    ${app.concern}
+                </div>
+            `;
+        });
+    }
+</script>
+
+</body>
+</html>

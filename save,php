@@ -1,0 +1,20 @@
+<?php
+include 'db.php';
+
+$name = $_POST['name'];
+$contact = $_POST['contact'];
+$date = $_POST['date'];
+$time = $_POST['time'];
+$concern = $_POST['concern'];
+
+$conn->query("INSERT INTO patients (full_name, contact)
+              VALUES ('$name','$contact')");
+
+$patient_id = $conn->insert_id;
+
+$conn->query("INSERT INTO appointments
+              (patient_id, appointment_date, appointment_time, concern)
+              VALUES ('$patient_id','$date','$time','$concern')");
+
+header("Location: index.php");
+?>
